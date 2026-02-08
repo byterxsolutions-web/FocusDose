@@ -65,7 +65,7 @@ export function TaskCard({task, onBegin, onSkip, onPress, isCurrentTask}: TaskCa
         </View>
       )}
 
-      {task.status === 'pending' && isCurrentTask && (
+      {task.status === 'pending' && (
         <View style={styles.actions}>
           <TouchableOpacity style={styles.beginButton} onPress={onBegin}>
             <Text style={styles.beginText}>Begin Task</Text>

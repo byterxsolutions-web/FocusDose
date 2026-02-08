@@ -2,6 +2,8 @@ export type TaskCategory = 'hygiene' | 'health' | 'household' | 'work' | 'social
 
 export type TaskStatus = 'pending' | 'active' | 'completed' | 'skipped';
 
+export type TimeOfDay = 'morning' | 'midday' | 'afternoon' | 'evening' | 'anytime';
+
 export interface SubStep {
   id: string;
   label: string;
@@ -16,6 +18,7 @@ export interface TaskTemplate {
   subSteps: SubStep[];
   enabled: boolean;
   isCustom: boolean;
+  timeOfDay: TimeOfDay; // when this task should be scheduled
 }
 
 export interface Appointment {

@@ -256,7 +256,7 @@ export function TodayScreen({navigation}: Props) {
                     if (task.status === 'active') setShowBreakdown(task.id);
                   }}
                   isCurrentTask={
-                    task.id === activeTask?.id || task.id === nextPendingTask?.id
+                    task.status === 'active' || task.status === 'pending'
                   }
                 />
               </SwipeableRow>

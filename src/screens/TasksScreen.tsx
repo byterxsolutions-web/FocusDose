@@ -39,10 +39,11 @@ export function TasksScreen() {
       duration: parseInt(newDuration, 10) || 15,
       icon: categoryIcons[newCategory] || '⭐',
       category: newCategory,
+      timeOfDay: 'anytime',
       subSteps: [
-        {id: 'cs-1', label: 'Start task'},
-        {id: 'cs-2', label: 'Work on it'},
-        {id: 'cs-3', label: 'Finish up'},
+        {id: 'cs-1', label: 'Get started — just begin'},
+        {id: 'cs-2', label: 'Keep going, you\'re doing great'},
+        {id: 'cs-3', label: 'Wrap it up — almost done'},
       ],
     });
     setNewName('');

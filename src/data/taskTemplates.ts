@@ -8,6 +8,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 5,
     icon: '🪥',
     category: 'hygiene',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'bt-1', label: 'Just grab your toothbrush — that\'s the hardest part'},
       {id: 'bt-2', label: 'Brush for 2 minutes, you got this'},
@@ -21,6 +22,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 5,
     icon: '🪥',
     category: 'hygiene',
+    timeOfDay: 'evening',
     subSteps: [
       {id: 'bte-1', label: 'Walk to the bathroom — momentum starts with one step'},
       {id: 'bte-2', label: 'Brush and floss, then you\'re done for the night'},
@@ -34,6 +36,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '🚿',
     category: 'hygiene',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'sh-1', label: 'Grab a towel and head to the bathroom'},
       {id: 'sh-2', label: 'Turn the water on — once you\'re in, it feels great'},
@@ -48,6 +51,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 10,
     icon: '🧴',
     category: 'hygiene',
+    timeOfDay: 'evening',
     subSteps: [
       {id: 'sk-1', label: 'Splash some water on your face to start'},
       {id: 'sk-2', label: 'Apply your products — future you will thank you'},
@@ -61,6 +65,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 10,
     icon: '👔',
     category: 'hygiene',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'gd-1', label: 'Pick any outfit — don\'t overthink it'},
       {id: 'gd-2', label: 'Put it on and you\'re ready to go'},
@@ -76,6 +81,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 5,
     icon: '💊',
     category: 'health',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'tm-1', label: 'Grab your meds and a glass of water'},
       {id: 'tm-2', label: 'Take them now — don\'t save it for later'},
@@ -89,6 +95,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 30,
     icon: '🏃',
     category: 'health',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'ex-1', label: 'Put on your workout clothes — that\'s half the battle'},
       {id: 'ex-2', label: 'Do 5 minutes of stretching to warm up'},
@@ -103,6 +110,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 20,
     icon: '🥣',
     category: 'health',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'eb-1', label: 'Pick something easy — cereal, toast, fruit, anything'},
       {id: 'eb-2', label: 'Sit down and eat it, no screens'},
@@ -116,6 +124,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 30,
     icon: '🥪',
     category: 'health',
+    timeOfDay: 'midday',
     subSteps: [
       {id: 'el-1', label: 'Pick something to eat — keep it simple'},
       {id: 'el-2', label: 'Make or grab it and actually sit down to eat'},
@@ -129,6 +138,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 30,
     icon: '🍽️',
     category: 'health',
+    timeOfDay: 'evening',
     subSteps: [
       {id: 'ed-1', label: 'Decide what\'s for dinner — anything counts'},
       {id: 'ed-2', label: 'Prepare or order it and enjoy your meal'},
@@ -142,6 +152,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 2,
     icon: '💧',
     category: 'health',
+    timeOfDay: 'anytime',
     subSteps: [
       {id: 'dw-1', label: 'Fill up a glass and drink the whole thing'},
     ],
@@ -156,6 +167,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 5,
     icon: '🛏️',
     category: 'household',
+    timeOfDay: 'morning',
     subSteps: [
       {id: 'mb-1', label: 'Pull up the sheets and straighten the blanket'},
       {id: 'mb-2', label: 'Toss the pillows on top — done!'},
@@ -169,6 +181,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '🍽️',
     category: 'household',
+    timeOfDay: 'evening',
     subSteps: [
       {id: 'dd-1', label: 'Wash just 3 dishes — that\'s it for now'},
       {id: 'dd-2', label: 'Feeling good? Do 3 more. If not, take a break'},
@@ -183,6 +196,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '🧺',
     category: 'household',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'la-1', label: 'Grab an armful of clothes and toss them in the washer'},
       {id: 'la-2', label: 'Add soap, press start, and set a timer'},
@@ -196,6 +210,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 5,
     icon: '🗑️',
     category: 'household',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'tt-1', label: 'Tie the bag and carry it out — 60 seconds max'},
     ],
@@ -208,6 +223,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 10,
     icon: '🧹',
     category: 'household',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'tr-1', label: 'Pick up 5 items and put them where they belong'},
       {id: 'tr-2', label: 'Pick up 5 more — you\'re on a roll'},
@@ -222,6 +238,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '🧹',
     category: 'household',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'va-1', label: 'Pick up anything off the floor first'},
       {id: 'va-2', label: 'Vacuum one room — just one'},
@@ -238,6 +255,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '📧',
     category: 'work',
+    timeOfDay: 'midday',
     subSteps: [
       {id: 'ce-1', label: 'Open your inbox and scan for anything urgent'},
       {id: 'ce-2', label: 'Reply to 3 quick ones (under 2 min each)'},
@@ -252,6 +270,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 45,
     icon: '💻',
     category: 'work',
+    timeOfDay: 'midday',
     subSteps: [
       {id: 'fw-1', label: 'Close all distracting tabs and apps'},
       {id: 'fw-2', label: 'Write down ONE thing you\'ll focus on right now'},
@@ -266,6 +285,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 10,
     icon: '📋',
     category: 'work',
+    timeOfDay: 'midday',
     subSteps: [
       {id: 'mp-1', label: 'Read the agenda or topic for 2 minutes'},
       {id: 'mp-2', label: 'Write down 2-3 things you want to say'},
@@ -281,6 +301,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 15,
     icon: '📱',
     category: 'social',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'cf-1', label: 'Pick one person and hit call — don\'t overthink it'},
       {id: 'cf-2', label: 'Chat for 10 minutes, then wrap up'},
@@ -294,6 +315,7 @@ export const defaultTaskTemplates: TaskTemplate[] = [
     duration: 10,
     icon: '💬',
     category: 'social',
+    timeOfDay: 'afternoon',
     subSteps: [
       {id: 'txr-1', label: 'Open your messages and reply to the top 3'},
       {id: 'txr-2', label: 'Send any quick follow-ups, then put the phone down'},

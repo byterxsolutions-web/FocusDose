@@ -32,18 +32,26 @@ export function SplashScreen({navigation}: Props) {
     taglineOpacity.value = withDelay(400, withTiming(1, {duration: 500}));
   }, [opacity, scale, taglineOpacity]);
 
+  // Navigate once hydrated, or force after 3s safety timeout
   useEffect(() => {
-    if (!hasHydrated) return;
-
-    const timer = setTimeout(() => {
+    const navigate = () => {
       if (hasCompletedOnboarding) {
         navigation.replace('Main');
       } else {
         navigation.replace('Onboarding');
       }
-    }, 1800);
+    };
 
-    return () => clearTimeout(timer);
+    if (hasHydrated) {
+      const timer = setTimeout(navigate, 1800);
+      return () => clearTimeout(timer);
+    }
+
+    // Safety: if hydration takes too long, go to onboarding
+    const safety = setTimeout(() => {
+      navigation.replace('Onboarding');
+    }, 3000);
+    return () => clearTimeout(safety);
   }, [hasHydrated, hasCompletedOnboarding, navigation]);
 
   const logoStyle = useAnimatedStyle(() => ({

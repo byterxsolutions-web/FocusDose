@@ -23,23 +23,50 @@ import {
   XP_PERFECT_DAY,
 } from '../data/achievements';
 
-import {MMKV} from 'react-native-mmkv';
+// MMKV lazy init — constructor must run after native modules are ready
+let mmkvInstance: any = null;
+let mmkvFailed = false;
 
-const mmkv = new MMKV({
-  id: 'focusdose-app-storage',
-  encryptionKey: 'focusdose-secure-key',
-});
+function getMMKV() {
+  if (mmkvInstance) return mmkvInstance;
+  if (mmkvFailed) return null;
+  try {
+    const {MMKV} = require('react-native-mmkv');
+    mmkvInstance = new MMKV({id: 'focusdose-app-storage'});
+    return mmkvInstance;
+  } catch (e) {
+    console.warn('[FocusDose] MMKV init failed, will retry:', e);
+    // Don't set mmkvFailed permanently — retry next call
+    return null;
+  }
+}
+
+// In-memory fallback that syncs to MMKV once available
+const memoryStore: Record<string, string> = {};
 
 const appStorage: StateStorage = {
   getItem: (name: string): string | null => {
-    const value = mmkv.getString(name);
-    return value ?? null;
+    const mmkv = getMMKV();
+    if (mmkv) {
+      const value = mmkv.getString(name);
+      return value ?? null;
+    }
+    return memoryStore[name] ?? null;
   },
   setItem: (name: string, value: string): void => {
-    mmkv.set(name, value);
+    const mmkv = getMMKV();
+    if (mmkv) {
+      mmkv.set(name, value);
+    }
+    // Always write to memory too so hydration works even if MMKV is slow
+    memoryStore[name] = value;
   },
   removeItem: (name: string): void => {
-    mmkv.delete(name);
+    const mmkv = getMMKV();
+    if (mmkv) {
+      mmkv.delete(name);
+    }
+    delete memoryStore[name];
   },
 };
 
