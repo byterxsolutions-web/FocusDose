@@ -1,97 +1,151 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FocusDose
 
-# Getting Started
+**Your daily dose of focus.** An ADHD-friendly task management app that turns overwhelming days into manageable, rewarding routines.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Built by [ByteRX Solutions](https://byterxsolutions-web.github.io/)
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## What is FocusDose?
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+FocusDose is designed specifically for people with ADHD who struggle with daily task management. Instead of generic to-do lists that pile up and cause anxiety, FocusDose uses **smart scheduling**, **periodic check-ins**, and **task breakdown** to keep you moving through your day one step at a time.
 
-```sh
-# Using npm
-npm start
+### The Problem
+- Traditional to-do apps create overwhelming lists
+- People with ADHD often know *what* to do but struggle with *when* and *how*
+- Starting tasks feels harder than the tasks themselves
+- Losing focus mid-task leads to abandoned work
 
-# OR using Yarn
-yarn start
+### The Solution
+- **Smart Scheduling** -- automatically fits your tasks around appointments and fixed commitments
+- **Check-ins** -- gentle "Are you still on track?" nudges at your preferred interval
+- **Task Breakdown** -- when you're stuck, tasks split into bite-sized sub-steps
+- **Gamification** -- earn XP, level up, maintain streaks, and unlock achievements
+
+---
+
+## Features
+
+### Smart Daily Scheduling
+Set your wake-up and bedtime, add your appointments, and FocusDose builds your daily schedule automatically. Tasks are slotted into free time with mandatory breaks between them -- no more decision fatigue about what to do next.
+
+### 22 Pre-Built Task Templates
+Get started immediately with common daily tasks across 5 categories:
+
+| Category | Tasks |
+|----------|-------|
+| **Hygiene** | Brush teeth, Shower, Skincare, Get dressed |
+| **Health** | Take medication, Exercise, Eat meals, Drink water |
+| **Household** | Make bed, Do dishes, Laundry, Take out trash, Tidy room, Vacuum |
+| **Work** | Check email, Focus work block, Meeting prep |
+| **Social** | Call friend/family, Text replies |
+
+Plus create unlimited custom tasks with your own sub-steps.
+
+### Periodic Check-ins
+Every 20 minutes (configurable), FocusDose asks: *"Are you still on track?"*
+- **Yes** -- great, keep going!
+- **No, I need help** -- triggers a task breakdown showing your next sub-step
+
+### Task Breakdown
+Every task has sub-steps. When you're stuck, the breakdown view shows exactly what to do next -- one small step at a time, with visual progress tracking.
+
+### Gamification System
+- **XP Rewards** -- earn points for completing tasks, sub-steps, and check-ins
+- **Leveling** -- progress through levels with increasing thresholds
+- **Daily Streaks** -- maintain consecutive days of task completion
+- **15 Achievements** -- unlock milestones like "First Steps", "Week Warrior", "Centurion", and more
+
+### Appointment Management
+Add one-time or recurring appointments as fixed anchors in your schedule. FocusDose builds around them, including buffer time before each one.
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|-----------|---------|
+| React Native 0.83.1 | Cross-platform mobile framework |
+| TypeScript | Type-safe development |
+| Zustand + MMKV | State management with encrypted persistence |
+| React Navigation | Stack + Tab navigation |
+| Notifee | Local notifications and check-in reminders |
+| Reanimated v4 | Smooth animations and transitions |
+| date-fns | Date/time utilities |
+
+---
+
+## Architecture
+
+```
+src/
+  components/       # Reusable UI (GlassCard, TaskCard, CheckInModal, TaskBreakdown)
+  data/             # Pre-built task templates and achievement definitions
+  hooks/            # Custom hooks (useNotifications, useScheduler)
+  navigation/       # React Navigation setup
+  screens/          # App screens (Today, Tasks, Schedule, Profile, Onboarding)
+  services/         # Notification and subscription services
+  store/            # Zustand store with MMKV persistence
+  theme/            # Design tokens, colors, typography
+  types/            # TypeScript type definitions
+  utils/            # Scheduling algorithm and time utilities
 ```
 
-## Step 2: Build and run your app
+### Key Design Decisions
+- **Calm Blue (#1565C0) + Teal (#00897B)** color palette -- low-stimulation, ADHD-friendly
+- **Glassmorphism** card design -- modern, clean aesthetic
+- **Encrypted storage** -- user data stored securely with MMKV
+- **Offline-first** -- everything works without internet
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+---
 
-### Android
+## Building
 
+### Prerequisites
+- Node.js 18+
+- Android SDK (API 34+)
+- JDK 21
+
+### Setup
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+git clone https://github.com/byterxsolutions-web/FocusDose.git
+cd FocusDose
+npm install
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
+### Development
 ```sh
-bundle install
+npm start                    # Start Metro bundler
+npm run android              # Build and run on Android
 ```
 
-Then, and every time you update your native dependencies, run:
-
+### Release Build
 ```sh
-bundle exec pod install
+cd android
+./gradlew.bat app:bundleRelease    # Generate AAB for Play Store
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## Monetization
 
-# OR using Yarn
-yarn ios
-```
+FocusDose uses a subscription model:
+- **7-day free trial** on first install
+- Monthly subscription after trial expires
+- No ads, ever
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Roadmap
 
-## Step 3: Modify your app
+- [ ] Points shop (spend XP on theme unlocks, break extensions, skip tokens)
+- [ ] Leaderboards (opt-in, privacy-first)
+- [ ] iOS support
+- [ ] Widget for home screen schedule preview
+- [ ] Weekly/monthly progress reports
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## License
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Proprietary -- ByteRX Solutions. All rights reserved.
