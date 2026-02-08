@@ -20,6 +20,8 @@ import {formatDuration} from '../utils/timeUtils';
 export function TasksScreen() {
   const taskTemplates = useAppStore((s) => s.taskTemplates);
   const toggleTemplate = useAppStore((s) => s.toggleTemplate);
+  const clearAllTemplates = useAppStore((s) => s.clearAllTemplates);
+  const enableAllTemplates = useAppStore((s) => s.enableAllTemplates);
   const addCustomTemplate = useAppStore((s) => s.addCustomTemplate);
   const removeCustomTemplate = useAppStore((s) => s.removeCustomTemplate);
 
@@ -117,12 +119,26 @@ export function TasksScreen() {
           {enabledCount} tasks enabled for daily scheduling
         </Text>
 
-        {/* Add custom task button */}
-        <TouchableOpacity
-          style={styles.addCustomButton}
-          onPress={() => setShowAddModal(true)}>
-          <Text style={styles.addCustomText}>+ Add Custom Task</Text>
-        </TouchableOpacity>
+        {/* Action buttons */}
+        <View style={styles.actionRow}>
+          <TouchableOpacity
+            style={styles.addCustomButton}
+            onPress={() => setShowAddModal(true)}>
+            <Text style={styles.addCustomText}>+ Add Custom Task</Text>
+          </TouchableOpacity>
+          <View style={styles.bulkButtons}>
+            <TouchableOpacity
+              style={styles.bulkButton}
+              onPress={enableAllTemplates}>
+              <Text style={styles.bulkButtonText}>Select All</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.bulkButton, styles.clearButton]}
+              onPress={clearAllTemplates}>
+              <Text style={styles.clearButtonText}>Clear All</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
 
         {categories.map((category) => {
           const tasks = taskTemplates.filter((t) => t.category === category);
@@ -190,6 +206,9 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
     marginBottom: spacing.lg,
   },
+  actionRow: {
+    marginBottom: spacing.lg,
+  },
   addCustomButton: {
     borderWidth: 2,
     borderStyle: 'dashed',
@@ -197,11 +216,35 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.md,
     padding: spacing.md,
     alignItems: 'center',
-    marginBottom: spacing.lg,
+    marginBottom: spacing.sm,
   },
   addCustomText: {
     ...typography.button,
     color: colors.calmBlue,
+  },
+  bulkButtons: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  bulkButton: {
+    flex: 1,
+    backgroundColor: colors.surfaceMid,
+    paddingVertical: spacing.sm,
+    borderRadius: borderRadius.sm,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.teal,
+  },
+  bulkButtonText: {
+    ...typography.buttonSmall,
+    color: colors.teal,
+  },
+  clearButton: {
+    borderColor: colors.errorRed,
+  },
+  clearButtonText: {
+    ...typography.buttonSmall,
+    color: colors.errorRed,
   },
   categoryTitle: {
     ...typography.h2,

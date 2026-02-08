@@ -13,6 +13,7 @@ import {useAppStore} from '../store/useAppStore';
 import {TaskCard} from '../components/TaskCard';
 import {TaskBreakdown} from '../components/TaskBreakdown';
 import {CheckInModal} from '../components/CheckInModal';
+import {SwipeableRow} from '../components/SwipeableRow';
 import {GlassCard} from '../components/GlassCard';
 import {SubscriptionPrompt} from '../components/SubscriptionPrompt';
 import {buildDailySchedule} from '../utils/scheduler';
@@ -31,6 +32,7 @@ export function TodayScreen({navigation}: Props) {
   const setScheduledTasks = useAppStore((s) => s.setScheduledTasks);
   const beginTask = useAppStore((s) => s.beginTask);
   const skipTask = useAppStore((s) => s.skipTask);
+  const dismissTask = useAppStore((s) => s.dismissTask);
   const completeSubStep = useAppStore((s) => s.completeSubStep);
   const addCheckIn = useAppStore((s) => s.addCheckIn);
   const gamification = useAppStore((s) => s.gamification);
@@ -136,6 +138,7 @@ export function TodayScreen({navigation}: Props) {
           completedSteps={breakdownTask.completedSteps}
           onCompleteStep={(stepId) => completeSubStep(breakdownTask.id, stepId)}
           onDone={() => setShowBreakdown(null)}
+          onTakeBreak={() => setShowBreakdown(null)}
         />
       </View>
     );
@@ -244,17 +247,19 @@ export function TodayScreen({navigation}: Props) {
             <Animated.View
               key={task.id}
               entering={FadeInDown.duration(300).delay(300 + index * 50)}>
-              <TaskCard
-                task={task}
-                onBegin={() => handleBeginTask(task.id)}
-                onSkip={() => skipTask(task.id)}
-                onPress={() => {
-                  if (task.status === 'active') setShowBreakdown(task.id);
-                }}
-                isCurrentTask={
-                  task.id === activeTask?.id || task.id === nextPendingTask?.id
-                }
-              />
+              <SwipeableRow onSwipe={() => dismissTask(task.id)}>
+                <TaskCard
+                  task={task}
+                  onBegin={() => handleBeginTask(task.id)}
+                  onSkip={() => skipTask(task.id)}
+                  onPress={() => {
+                    if (task.status === 'active') setShowBreakdown(task.id);
+                  }}
+                  isCurrentTask={
+                    task.id === activeTask?.id || task.id === nextPendingTask?.id
+                  }
+                />
+              </SwipeableRow>
             </Animated.View>
           ))
         )}

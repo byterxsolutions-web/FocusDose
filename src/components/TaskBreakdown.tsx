@@ -9,6 +9,7 @@ interface TaskBreakdownProps {
   completedSteps: string[];
   onCompleteStep: (stepId: string) => void;
   onDone: () => void;
+  onTakeBreak: () => void;
 }
 
 export function TaskBreakdown({
@@ -17,62 +18,74 @@ export function TaskBreakdown({
   completedSteps,
   onCompleteStep,
   onDone,
+  onTakeBreak,
 }: TaskBreakdownProps) {
   const allDone = completedSteps.length >= subSteps.length;
   const currentIndex = completedSteps.length;
+  const currentStep = subSteps[currentIndex];
+
+  if (allDone) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.doneEmoji}>🎉</Text>
+        <Text style={styles.doneTitle}>Nice work!</Text>
+        <Text style={styles.doneSubtitle}>You crushed {taskName}</Text>
+        <TouchableOpacity style={styles.doneButton} onPress={onDone}>
+          <Text style={styles.doneButtonText}>Back to My Day</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Breaking it down</Text>
-      <Text style={styles.taskName}>{taskName}</Text>
-      <Text style={styles.progress}>
-        {completedSteps.length} of {subSteps.length} steps done
+      <Text style={styles.encouragement}>
+        {currentIndex === 0 ? "Let's get started" : 'Keep it going'}
       </Text>
+      <Text style={styles.taskName}>{taskName}</Text>
 
-      <ScrollView style={styles.stepsList}>
-        {subSteps.map((step, index) => {
-          const isCompleted = completedSteps.includes(step.id);
-          const isCurrent = index === currentIndex;
+      {/* Progress dots */}
+      <View style={styles.dotsRow}>
+        {subSteps.map((_, i) => (
+          <View
+            key={i}
+            style={[
+              styles.dot,
+              i < currentIndex && styles.dotCompleted,
+              i === currentIndex && styles.dotCurrent,
+            ]}
+          />
+        ))}
+      </View>
 
-          return (
-            <TouchableOpacity
-              key={step.id}
-              style={[
-                styles.stepRow,
-                isCompleted && styles.stepCompleted,
-                isCurrent && styles.stepCurrent,
-              ]}
-              onPress={() => !isCompleted && onCompleteStep(step.id)}
-              disabled={isCompleted || index > currentIndex}>
-              <View style={[styles.stepCircle, isCompleted && styles.circleCompleted]}>
-                {isCompleted ? (
-                  <Text style={styles.checkText}>✓</Text>
-                ) : (
-                  <Text style={styles.stepNumber}>{index + 1}</Text>
-                )}
-              </View>
-              <Text
-                style={[
-                  styles.stepLabel,
-                  isCompleted && styles.labelCompleted,
-                  isCurrent && styles.labelCurrent,
-                ]}>
-                {step.label}
-              </Text>
-              {isCurrent && (
-                <View style={styles.currentBadge}>
-                  <Text style={styles.currentText}>NOW</Text>
-                </View>
-              )}
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
+      {/* Current step - big and prominent */}
+      <View style={styles.currentStepCard}>
+        <Text style={styles.stepNumber}>Step {currentIndex + 1} of {subSteps.length}</Text>
+        <Text style={styles.stepLabel}>{currentStep.label}</Text>
+      </View>
 
-      {allDone && (
-        <TouchableOpacity style={styles.doneButton} onPress={onDone}>
-          <Text style={styles.doneText}>Task Complete! 🎉</Text>
-        </TouchableOpacity>
+      {/* Action buttons */}
+      <TouchableOpacity
+        style={styles.completedButton}
+        onPress={() => onCompleteStep(currentStep.id)}>
+        <Text style={styles.completedButtonText}>Done with this step</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.breakButton} onPress={onTakeBreak}>
+        <Text style={styles.breakButtonText}>Take a break first</Text>
+      </TouchableOpacity>
+
+      {/* Completed steps summary */}
+      {completedSteps.length > 0 && (
+        <View style={styles.completedSection}>
+          <Text style={styles.completedLabel}>Completed</Text>
+          {subSteps.slice(0, currentIndex).map((step, i) => (
+            <View key={step.id} style={styles.completedRow}>
+              <Text style={styles.completedCheck}>✓</Text>
+              <Text style={styles.completedText}>{step.label}</Text>
+            </View>
+          ))}
+        </View>
       )}
     </View>
   );
@@ -81,99 +94,138 @@ export function TaskBreakdown({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: spacing.md,
+    padding: spacing.lg,
+    justifyContent: 'center',
   },
-  title: {
-    ...typography.h2,
+  encouragement: {
+    ...typography.caption,
     color: colors.teal,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
     marginBottom: spacing.xs,
   },
   taskName: {
-    ...typography.body,
+    ...typography.h2,
     color: colors.textSecondary,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.lg,
   },
-  progress: {
-    ...typography.caption,
-    marginBottom: spacing.md,
-  },
-  stepsList: {
-    flex: 1,
-  },
-  stepRow: {
+  dotsRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.md,
-    borderRadius: borderRadius.md,
-    marginBottom: spacing.xs,
-  },
-  stepCompleted: {
-    backgroundColor: colors.cardCompleted,
-  },
-  stepCurrent: {
-    backgroundColor: colors.cardActive,
-    borderWidth: 1,
-    borderColor: colors.calmBlue,
-  },
-  stepCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: colors.surfaceMid,
-    alignItems: 'center',
     justifyContent: 'center',
-    marginRight: spacing.md,
-    borderWidth: 2,
-    borderColor: colors.textMuted,
+    gap: 8,
+    marginBottom: spacing.xl,
   },
-  circleCompleted: {
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: colors.surfaceMid,
+  },
+  dotCompleted: {
     backgroundColor: colors.successGreen,
-    borderColor: colors.successGreen,
   },
-  checkText: {
-    color: colors.textPrimary,
-    fontWeight: '700',
-    fontSize: 16,
+  dotCurrent: {
+    backgroundColor: colors.calmBlue,
+    width: 24,
+    borderRadius: 5,
+  },
+  currentStepCard: {
+    backgroundColor: colors.cardActive,
+    borderWidth: 2,
+    borderColor: colors.calmBlue,
+    borderRadius: borderRadius.lg,
+    padding: spacing.xl,
+    alignItems: 'center',
+    marginBottom: spacing.xl,
   },
   stepNumber: {
-    color: colors.textSecondary,
-    fontWeight: '600',
-    fontSize: 14,
+    ...typography.caption,
+    color: colors.calmBlue,
+    marginBottom: spacing.sm,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   stepLabel: {
-    ...typography.body,
-    flex: 1,
-    color: colors.textSecondary,
-  },
-  labelCompleted: {
-    textDecorationLine: 'line-through',
-    color: colors.textMuted,
-  },
-  labelCurrent: {
-    color: colors.textPrimary,
-    fontWeight: '600',
-  },
-  currentBadge: {
-    backgroundColor: colors.calmBlue,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
-    borderRadius: borderRadius.sm,
-  },
-  currentText: {
-    ...typography.caption,
-    color: colors.textPrimary,
+    fontSize: 20,
     fontWeight: '700',
-    fontSize: 10,
+    color: colors.textPrimary,
+    textAlign: 'center',
+    lineHeight: 28,
   },
-  doneButton: {
+  completedButton: {
     backgroundColor: colors.successGreen,
     paddingVertical: spacing.md,
     borderRadius: borderRadius.md,
     alignItems: 'center',
+    marginBottom: spacing.sm,
+  },
+  completedButtonText: {
+    ...typography.button,
+    color: colors.textPrimary,
+  },
+  breakButton: {
+    backgroundColor: colors.surfaceMid,
+    paddingVertical: spacing.md,
+    borderRadius: borderRadius.md,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.warningAmber,
+    marginBottom: spacing.lg,
+  },
+  breakButtonText: {
+    ...typography.button,
+    color: colors.warningAmber,
+  },
+  completedSection: {
     marginTop: spacing.md,
   },
-  doneText: {
+  completedLabel: {
+    ...typography.caption,
+    color: colors.textMuted,
+    marginBottom: spacing.sm,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  completedRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: spacing.xs,
+  },
+  completedCheck: {
+    color: colors.successGreen,
+    fontWeight: '700',
+    fontSize: 14,
+    marginRight: spacing.sm,
+  },
+  completedText: {
+    ...typography.bodySmall,
+    color: colors.textMuted,
+    textDecorationLine: 'line-through',
+  },
+  // All done state
+  doneEmoji: {
+    fontSize: 64,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
+  doneTitle: {
+    ...typography.h1,
+    textAlign: 'center',
+    marginBottom: spacing.xs,
+  },
+  doneSubtitle: {
+    ...typography.body,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: spacing.xl,
+  },
+  doneButton: {
+    backgroundColor: colors.teal,
+    paddingVertical: spacing.md,
+    borderRadius: borderRadius.md,
+    alignItems: 'center',
+  },
+  doneButtonText: {
     ...typography.button,
     color: colors.textPrimary,
   },

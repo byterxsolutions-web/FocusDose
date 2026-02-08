@@ -4,13 +4,15 @@ import {
   requestNotificationPermission,
   scheduleTaskReminder,
   scheduleTaskStart,
+  scheduleAppointmentReminders,
   setupForegroundHandler,
 } from '../services/notificationService';
 import {useAppStore} from '../store/useAppStore';
-import {getTodayDateStr, parseTime} from '../utils/timeUtils';
+import {getTodayDateStr, getDayOfWeek, parseTime} from '../utils/timeUtils';
 
 export function useNotifications() {
   const scheduledTasks = useAppStore((s) => s.scheduledTasks);
+  const appointments = useAppStore((s) => s.appointments);
   const beginTask = useAppStore((s) => s.beginTask);
   const skipTask = useAppStore((s) => s.skipTask);
   const addCheckIn = useAppStore((s) => s.addCheckIn);
@@ -40,6 +42,19 @@ export function useNotifications() {
       scheduleTaskStart(task.id, task.name, task.icon, scheduledDate);
     });
   }, [scheduledTasks]);
+
+  // Schedule appointment reminders (24h, 6h, 1h, 15min before)
+  useEffect(() => {
+    const dayOfWeek = getDayOfWeek();
+    const todayAppts = appointments.filter((a) => a.days.includes(dayOfWeek));
+
+    todayAppts.forEach((appt) => {
+      const {hours, minutes} = parseTime(appt.startTime);
+      const apptDate = new Date();
+      apptDate.setHours(hours, minutes, 0, 0);
+      scheduleAppointmentReminders(appt.id, appt.title, apptDate);
+    });
+  }, [appointments]);
 
   // Handle foreground notification actions
   useEffect(() => {

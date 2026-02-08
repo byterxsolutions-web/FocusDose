@@ -23,51 +23,23 @@ import {
   XP_PERFECT_DAY,
 } from '../data/achievements';
 
-// Lazy MMKV initialization
-let mmkvInstance: any = null;
+import {MMKV} from 'react-native-mmkv';
 
-function getMMKV() {
-  if (!mmkvInstance) {
-    try {
-      const {MMKV} = require('react-native-mmkv');
-      mmkvInstance = new MMKV({
-        id: 'focusdose-app-storage',
-        encryptionKey: 'focusdose-secure-key',
-      });
-    } catch (e) {
-      console.warn('[FocusDose] MMKV init failed, using in-memory storage:', e);
-      return null;
-    }
-  }
-  return mmkvInstance;
-}
-
-const memoryStore: Record<string, string> = {};
+const mmkv = new MMKV({
+  id: 'focusdose-app-storage',
+  encryptionKey: 'focusdose-secure-key',
+});
 
 const appStorage: StateStorage = {
   getItem: (name: string): string | null => {
-    const mmkv = getMMKV();
-    if (mmkv) {
-      const value = mmkv.getString(name);
-      return value ?? null;
-    }
-    return memoryStore[name] ?? null;
+    const value = mmkv.getString(name);
+    return value ?? null;
   },
   setItem: (name: string, value: string): void => {
-    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.set(name, value);
-    } else {
-      memoryStore[name] = value;
-    }
+    mmkv.set(name, value);
   },
   removeItem: (name: string): void => {
-    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(name);
-    } else {
-      delete memoryStore[name];
-    }
+    mmkv.delete(name);
   },
 };
 
@@ -99,6 +71,8 @@ interface AppState {
   // Task templates
   taskTemplates: TaskTemplate[];
   toggleTemplate: (id: string) => void;
+  clearAllTemplates: () => void;
+  enableAllTemplates: () => void;
   addCustomTemplate: (template: Omit<TaskTemplate, 'id' | 'isCustom' | 'enabled'>) => void;
   updateCustomTemplate: (id: string, updates: Partial<TaskTemplate>) => void;
   removeCustomTemplate: (id: string) => void;
@@ -116,6 +90,7 @@ interface AppState {
   completeSubStep: (taskId: string, stepId: string) => void;
   beginTask: (id: string) => void;
   skipTask: (id: string) => void;
+  dismissTask: (id: string) => void;
 
   // Check-ins
   checkInResponses: CheckInResponse[];
@@ -163,6 +138,14 @@ export const useAppStore = create<AppState>()(
           taskTemplates: s.taskTemplates.map((t) =>
             t.id === id ? {...t, enabled: !t.enabled} : t,
           ),
+        })),
+      clearAllTemplates: () =>
+        set((s) => ({
+          taskTemplates: s.taskTemplates.map((t) => ({...t, enabled: false})),
+        })),
+      enableAllTemplates: () =>
+        set((s) => ({
+          taskTemplates: s.taskTemplates.map((t) => ({...t, enabled: true})),
         })),
       addCustomTemplate: (template) => {
         const newTemplate: TaskTemplate = {
@@ -270,6 +253,10 @@ export const useAppStore = create<AppState>()(
           scheduledTasks: s.scheduledTasks.map((t) =>
             t.id === id ? {...t, status: 'skipped'} : t,
           ),
+        })),
+      dismissTask: (id) =>
+        set((s) => ({
+          scheduledTasks: s.scheduledTasks.filter((t) => t.id !== id),
         })),
 
       // Check-ins

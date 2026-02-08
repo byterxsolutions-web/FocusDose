@@ -141,6 +141,53 @@ export async function scheduleBreakReminder(delayMinutes: number) {
   );
 }
 
+export async function scheduleAppointmentReminders(
+  appointmentId: string,
+  title: string,
+  scheduledTime: Date,
+) {
+  // Reminder intervals: 24h, 6h, 1h, 15min before
+  const reminders = [
+    {minutesBefore: 24 * 60, label: 'tomorrow'},
+    {minutesBefore: 6 * 60, label: 'in 6 hours'},
+    {minutesBefore: 60, label: 'in 1 hour'},
+    {minutesBefore: 15, label: 'in 15 minutes'},
+  ];
+
+  for (const reminder of reminders) {
+    const reminderTime = new Date(
+      scheduledTime.getTime() - reminder.minutesBefore * 60 * 1000,
+    );
+    if (reminderTime.getTime() <= Date.now()) continue;
+
+    const trigger: TimestampTrigger = {
+      type: TriggerType.TIMESTAMP,
+      timestamp: reminderTime.getTime(),
+    };
+
+    await notifee.createTriggerNotification(
+      {
+        id: `appt-${appointmentId}-${reminder.minutesBefore}`,
+        title: `📅 ${title}`,
+        body: `Starting ${reminder.label}`,
+        android: {
+          channelId: CHANNEL_TASKS,
+          smallIcon: 'ic_notification',
+          pressAction: {id: 'default'},
+        },
+      },
+      trigger,
+    );
+  }
+}
+
+export async function cancelAppointmentReminders(appointmentId: string) {
+  const intervals = [24 * 60, 6 * 60, 60, 15];
+  for (const mins of intervals) {
+    await notifee.cancelNotification(`appt-${appointmentId}-${mins}`);
+  }
+}
+
 export async function cancelAllNotifications() {
   await notifee.cancelAllNotifications();
 }
